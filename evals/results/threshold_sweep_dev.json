@@ -1,0 +1,92 @@
+[
+  {
+    "threshold": 0.2,
+    "answer_accuracy_%": 65.9,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 96.8,
+    "handoff_precision_%": 100.0,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 0,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.25,
+    "answer_accuracy_%": 65.9,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 96.8,
+    "handoff_precision_%": 100.0,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 0,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.3,
+    "answer_accuracy_%": 65.9,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 96.8,
+    "handoff_precision_%": 100.0,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 0,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.35,
+    "answer_accuracy_%": 65.9,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 95.2,
+    "handoff_precision_%": 87.5,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 1,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.4,
+    "answer_accuracy_%": 65.9,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 95.2,
+    "handoff_precision_%": 87.5,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 1,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.45,
+    "answer_accuracy_%": 65.9,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 93.5,
+    "handoff_precision_%": 77.8,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 2,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.5,
+    "answer_accuracy_%": 59.1,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 87.1,
+    "handoff_precision_%": 53.8,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 6,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.55,
+    "answer_accuracy_%": 56.8,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 83.9,
+    "handoff_precision_%": 46.7,
+    "handoff_recall_%": 77.8,
+    "good_answers_lost_to_handoff": 8,
+    "answers_that_should_have_been_handoffs": 2
+  },
+  {
+    "threshold": 0.6,
+    "answer_accuracy_%": 50.0,
+    "order_lookup_accuracy_%": 100.0,
+    "routing_accuracy_%": 79.0,
+    "handoff_precision_%": 40.0,
+    "handoff_recall_%": 88.9,
+    "good_answers_lost_to_handoff": 12,
+    "answers_that_should_have_been_handoffs": 1
+  }
+]
