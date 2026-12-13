@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support agent demo</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+  h1 { font-size: 1.25rem; margin-bottom: .25rem; }
+  .note { color: #6b7280; font-size: .85rem; margin-top: 0; }
+  #log { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; min-height: 280px; }
+  .msg { margin: .75rem 0; }
+  .you { font-weight: 600; }
+  .bot { background: #f9fafb; border-left: 3px solid #2563eb; padding: .5rem .75rem; border-radius: 4px; }
+  .bot.handoff { border-color: #d97706; }
+  .meta { font-size: .8rem; color: #6b7280; }
+  .meta a { color: #2563eb; }
+  form { display: flex; gap: .5rem; margin-top: 1rem; }
+  input[type=text] { flex: 1; padding: .55rem .7rem; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+  select, button { padding: .55rem .8rem; border-radius: 6px; border: 1px solid #d1d5db; font: inherit; background: #fff; }
+  button { background: #2563eb; color: #fff; border-color: #2563eb; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Support agent over the Plausible help center</h1>
+<p class="note">Portfolio demo: answers come from Plausible's public docs with citations. Orders are fake test data.
+  Not affiliated with Plausible.</p>
+<div id="log"></div>
+<form id="f">
+  <select id="cust" title="Signed-in customer (demo)">
+    <option>c-01</option><option>c-02</option><option>c-03</option><option>c-04</option><option>c-05</option><option>c-06</option>
+  </select>
+  <input id="q" type="text" placeholder="Ask about billing, setup, your order (e.g. order 1001)…" autocomplete="off">
+  <button>Send</button>
+</form>
+<script>
+const log = document.getElementById('log');
+function add(html, cls) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; log.appendChild(d); }
+function esc(s) { return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = document.getElementById('q'); const text = q.value.trim(); if (!text) return;
+  add('You: ' + esc(text), 'you'); q.value = '';
+  try {
+    const r = await fetch('/chat', { method: 'POST', headers: { 'content-type': 'application/json',
+      'x-customer-id': document.getElementById('cust').value }, body: JSON.stringify({ message: text }) });
+    const d = await r.json();
+    const src = (d.sources || []).map(s => `[${s.n}] <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.section)}</a>`).join('<br>');
+    add(esc(d.answer) + `<div class="meta">${src}${src ? '<br>' : ''}route: ${d.route}` +
+        (d.handoff_reason ? ` (${esc(d.handoff_reason)})` : '') + ` · ${d.latency_ms} ms · trace ${d.trace_id}</div>`,
+        'bot' + (d.route === 'hand_off' ? ' handoff' : ''));
+  } catch (err) { add('Request failed: ' + esc(String(err)), 'bot handoff'); }
+  log.scrollTop = log.scrollHeight;
+});
+</script>
+</body>
+</html>

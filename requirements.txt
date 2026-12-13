@@ -1,0 +1,10 @@
+fastapi==0.168.0
+uvicorn
+pydantic>=2
+psycopg[binary]>=3.2
+pgvector>=0.4
+numpy
+scikit-learn==1.9.1
+langgraph
+anthropic
+langfuse>=3
